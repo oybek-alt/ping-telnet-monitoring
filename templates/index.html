@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="templates/css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Вход в систему</h2>
+    <form id="loginForm" method="POST" action="/login">
+      <label for="username">Пользователь:</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Пароль:</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Вход</button>
+    </form>
+    <p id="errorMsg" class="error"></p>
+  </div>
+
+  <script src="templates/js/login.js"></script>
+</body>
+</html>

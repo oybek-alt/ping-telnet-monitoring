@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Мониторинг Админ - Telnet</title>
+    <link rel="stylesheet" href="css/admin_telnet.css">
+</head>
+
+<body>
+    <header>
+        <h1>Мониторинг Админ - Telnet</h1>
+        <button class="logout" onclick="logout()">Выход</button>
+    </header>
+
+    <nav>
+        <button onclick="location.href='index.html'">Пользователи</button>
+        <button onclick="location.href='admin_ping.html'">Ping</button>
+        <button onclick="location.href='admin_telnet.html'">Telnet</button>
+        <button onclick="location.href='admin_time.html'">Время проверки</button>
+    </nav>
+
+    <main>
+        <h2>Добавить телнет</h2>
+        <div class="form-inline">
+            <input type="text" id="telnetName" placeholder="Имя телнета">
+            <input type="text" id="telnetAddress" placeholder="Telnet адрес">
+            <label><input type="checkbox" id="telnetActive"> Активный</label>
+            <button class="btn-add" onclick="addTelnet()">Добавить телнет</button>
+        </div>
+
+        <h2>Список телнетов</h2>
+        <table id="telnetTable">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Имя телнет</th>
+                    <th>Telnet адрес</th>
+                    <th>Статус</th>
+                    <th>Activnost</th>
+                    <th>Изменить</th>
+                    <th>Удалить</th>
+                </tr>
+            </thead>
+            <tbody id="telnetTabl"></tbody>
+        </table>
+    </main>
+
+    <script>
+ async function LoadServers() {
+      const respons = await fetch("/api/check_telnet");
+      const format = await respons.json();
+      console.log(format);
+      const tabl = document.getElementById("telnetTabl")
+      tabl.innerHTML = "";
+      format.forEach(element => {
+        const row = document.createElement("tr")
+        row.setAttribute("data-id", element.id);
+        row.innerHTML = `
+      <td>${element.id}</td>
+      <td>${element.name}</td>
+      <td>${element.adress}</td>
+      <td>${element.status}</td>
+      <td>${element.active ? "Yes" : "No"}</td>
+      <td><button onclick="editTelnet(${element.id})">Update</button></td>
+      <td><button onclick="deleteTelnet(${element.id})">Delete</button></td>
+      `;
+        tabl.appendChild(row);
+      });
+    }
+    LoadServers();
+    </script>
+</body>
+
+</html>

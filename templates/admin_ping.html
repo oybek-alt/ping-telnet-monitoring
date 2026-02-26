@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Мониторинг Админ - Ping</title>
+  <link rel="stylesheet" href="css/admin_ping.css">
+</head>
+
+<body>
+  <header>
+    <h1>Мониторинг Админ - Ping</h1>
+    <button class="logout" onclick="logout()">Выход</button>
+  </header>
+
+  <nav>
+    <button onclick="location.href='ping.html'">Пользователи</button>
+    <button onclick="location.href='admin_ping.html'">Ping</button>
+    <button onclick="location.href='admin_telnet.html'">Telnet</button>
+    <button onclick="location.href='admin_time.html'">Время проверки</button>
+  </nav>
+
+  <main>
+    <h2>Добавить пинг</h2>
+    <div class="form-inline">
+      <input type="text" id="pingName" placeholder="Имя пинга">
+      <input type="text" id="pingIp" placeholder="IP-адрес хоста">
+      <label><input type="checkbox" id="pingActive"> Активный хост</label>
+      <button class="btn-add" onclick="addPing()">Добавить пинг</button>
+    </div>
+
+    <h2>Список пингов</h2>
+    <table id="pingTable">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Имя пинга</th>
+          <th>IP-адрес хоста</th>
+          <th>Статус</th>
+          <th>Активный хост</th>
+          <th>Изменить</th>
+          <th>Удалить</th>
+        </tr>
+      </thead>
+      <tbody id="pingTabl"></tbody>
+    </table>
+  </main>
+
+  <script>
+    let rol = localStorage.getItem('role')
+    if (rol != "admin") {
+      window.location.href = '/index.html'
+    }
+  </script>
+
+  <script>
+    async function LoadServers() {
+      const respons = await fetch("/api/check_ping");
+      const format = await respons.json();
+      const tabl = document.getElementById("pingTabl")
+      tabl.innerHTML = "";
+      format.forEach(element => {
+        const row = document.createElement("tr")
+        row.setAttribute("data-id", element.id);
+        row.innerHTML = `
+      <td>${element.id}</td>
+      <td>${element.name}</td>
+      <td>${element.address}</td>
+      <td>${element.status}</td>
+      <td>${element.active ? "Yes" : "No"}</td>
+      <td><button onclick="editPing(${element.id})">Update</button></td>
+      <td><button onclick="deletePing(${element.id})">Delete</button></td>
+      `;
+        tabl.appendChild(row);
+      });
+    }
+    LoadServers();
+
+    async function addPing() {
+      console.log("addping funksyasi chaqirildi");
+      const Name = document.getElementById("pingName").value;
+      const Adress = document.getElementById("pingIp").value;
+      const IsActive = document.getElementById("pingActive").checked;
+
+      if (!Name || !Adress) {
+        alert("lutfan serverni toliq kiritnig.");
+        return;
+      }
+      const date = { Name, Adress, IsActive };
+      const response = await fetch("/api/post_server", {
+        method: "POST",
+        headers: { "Content-type": "application/json" },
+        body: JSON.stringify(date)
+      });
+      if (response.ok) {
+        alert("malumotlar qoshildiii");
+        document.getElementById("pingName").value = "";
+        document.getElementById("pingIp").value = "";
+        document.getElementById("pingActive").checked = false;
+      }
+      else {
+        alert("qoshishda oshibka");
+      }
+    }
+    async function deletePing(id) {
+      if (!confirm(`Amalyotro davom dodan mehohed ${id}`)) {
+        return;
+      }
+      const respons = await fetch(`/api/delete_server/${id}`, {
+        method: "DELETE",
+      });
+
+      if (respons.ok) {
+        alert("amalyot bomuvafaqiyat ijro shud");
+        console.log(respons);
+      } else {
+        alert("hatogi delete");
+      }
+    }
+
+    function editPing(id) {
+      const row = document.querySelector(`tr[data-id='${id}']`);
+      const cells = row.querySelectorAll("td");
+
+      const name = cells[1].innerText;
+      const adress = cells[2].innerText;
+      const isActive = cells[4].innerText === "Yes";
+
+      cells[1].innerHTML = `<input type='text' id='editName${id}' value='${name}'>`;
+      cells[2].innerHTML = `<input type='text' id='editAdress${id}' value='${adress}'>`;
+      cells[4].innerHTML = `
+        <select id='editActive${id}'>
+          <option value='true' ${isActive ? "selected" : ""}>Yes</option>
+          <option value='false' ${!isActive ? "selected" : ""}>No</option>
+        </select>`;
+      cells[5].innerHTML = `<button onclick="savePing(${id})">Save</button>`;
+    }
+
+    async function savePing(id) {
+      const Name = document.getElementById(`editName${id}`).value;
+      const Adress = document.getElementById(`editAdress${id}`).value;
+      const IsActive = document.getElementById(`editActive${id}`).value === "true";
+
+      const updated = { Name, Adress, IsActive };
+
+      const response = await fetch(`/api/update_server/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updated)
+      });
+      if (response.ok) {
+        LoadServers();
+      } else {
+        alert(" Updateda xatolik");
+      }
+    }
+
+    // function logout() {
+    //   localStorage.clear();
+    //   window.location.href = "/index.html";
+    // }
+  </script>
+</body>
+
+</html>

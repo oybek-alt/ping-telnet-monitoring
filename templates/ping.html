@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мониторинг - Ping</title>
+  <link rel="stylesheet" href="css/ping.css">
+</head>
+<body>
+  <div class="sidebar">
+    <button>Home</button>
+    <button>Ping</button>
+    <button>Telnet</button>
+    <button>Sberbank</button>
+    <button>Notification</button>
+    <button>T-bank</button>
+    <button>NPCR</button>
+    <button>MTS-Bank</button>
+    <button>Unistream</button>
+  </div>
+
+  <div class="content">
+    <h1>Мониторинг - Ping</h1>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Имя пинг</th>
+          <th>IP адрес</th>
+          <th class="activ">Активностъ</th>
+        </tr>
+      </thead>
+      <tbody id="serverTable"></tbody>
+    </table>   
+  </div>
+
+  <script>
+    async function LoadServers() {
+      const respons = await fetch("/api/check_ping");
+      const server = await respons.json();
+      const tabl = document.getElementById("serverTable")
+      console.log(server);
+      
+      tabl.innerHTML = ""
+      server.forEach(element => {
+          const row = document.createElement("tr")
+          row.innerHTML= `
+          <td>${element.name}</td>
+          <td>${element.address}</td> 
+           <td class="status  ${element.status === 'Online' ? 'up' : 'down'}"> ${element.status}</td>    
+          `;   
+          tabl.appendChild(row) ;
+      });
+    }
+  LoadServers();
+  </script>
+
+</body>
+</html>

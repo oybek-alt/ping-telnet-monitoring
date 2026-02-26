@@ -1,0 +1,86 @@
+body { 
+    font-family: Arial, sans-serif;
+    background: #f2f2f2; }
+header {
+    background: #004080; 
+    color: white; 
+    padding: 15px; 
+    text-align: center; 
+}
+nav { width: 200px;
+    float: left; 
+    background: #e6f0ff; 
+    height: 100vh; 
+    padding: 10px; }
+nav button { 
+    display: block; 
+    width: 100%; 
+    margin: 5px 0; 
+    padding: 10px; 
+    background: #0066cc; 
+    color: white; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 5px; 
+}
+nav button:hover { 
+    background: #004080; 
+}
+main { 
+    margin-left: 220px; 
+    padding: 20px; 
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    background: white; 
+}
+table th, table td { 
+    border: 1px solid #ddd; 
+    padding: 8px; 
+    text-align: center; 
+}
+table th { 
+    background: #0066cc; 
+    color: white; 
+}
+.btn-edit { 
+    background: #00bfff; 
+    color: white; 
+    padding: 5px 10px; 
+    border: none; 
+    border-radius: 3px; 
+    cursor: pointer; 
+}
+.btn-delete { 
+    background: #ff4d4d; 
+    color: white; 
+    padding: 5px 10px; 
+    border: none; 
+    border-radius: 3px; 
+    cursor: pointer; 
+}
+.btn-add { 
+    background: #28a745; 
+    color: white; 
+    padding: 8px 15px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    margin-top: 10px; 
+}
+.logout { 
+    float: right; 
+    background: #ff3333; 
+    border: none; 
+    color: white; 
+    padding-left: 10px; 
+    padding-right: 10px;
+    margin-top: 5px;
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+.form-inline input { 
+    margin: 5px; 
+    padding: 5px; 
+}

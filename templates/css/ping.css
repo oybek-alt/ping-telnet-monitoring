@@ -1,0 +1,71 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+}
+.sidebar {
+    width: 200px;
+    background: #003366;
+    color: white;
+    height: 100vh;
+    float: left;
+    padding-top: 20px;
+}
+.sidebar button {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    padding: 10px;
+    background: #0055aa;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: left;
+}
+.sidebar button:hover {
+    background: #0077dd;
+}
+.content {
+    margin-left: 200px;
+    padding: 20px;
+}
+h1 {
+  color: #003366;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+th {
+    background: #003366;
+    color: white;
+}
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+.status-active {
+    background: #28a745;
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+}
+.status-inactive {
+    background: #dc3545;
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+}
+.up{
+    background-color: #28a745;
+}
+.down{
+    background-color: #dc3545;
+}
